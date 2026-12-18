@@ -4,12 +4,14 @@ DeepSeek Harness 的**财务月结工作台**（skill-only 插件）。它只注
 
 > 社区插件，与 DeepSeek 官方无关。
 
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+
 ## 安装（GitHub Release，当前可用）
 
-从 [最新 Release](https://github.com/PerryLink/dsh-finclose-workbench/releases/latest) 下载 `dsh-finclose-workbench-0.1.0.tgz`，然后：
+从 [最新 Release](https://github.com/PerryLink/dsh-finclose-workbench/releases/latest) 下载 `dsh-finclose-workbench-0.1.1.tgz`，然后：
 
 ```sh
-dsh plugin --profile <name> add ./dsh-finclose-workbench-0.1.0.tgz
+dsh plugin --profile <name> add ./dsh-finclose-workbench-0.1.1.tgz
 ```
 
 当前 npm 首版尚未发布；GitHub Release 提供可安装 tarball。前置包若也未在 npm，请按各自 README 的 GitHub Release/固定 commit 方式安装。
@@ -47,6 +49,8 @@ dsh plugin add dsh-finclose-workbench
 ```sh
 npm test
 ```
+
+2026-12-18：本机 Node `v24.22.3` 下 `npm test` **3/3 通过**；`engines.dsh` 已追加 `>=0.3.0-0 <0.4.0-0`，semver 实测接受 `0.3.0-rc.4`、拒绝 `0.4.0-0`。本包为 skill-only（无宿主运行时/无工具/无存储），未在真实 DSH profile 中验证安装/激活。
 
 ## License
 

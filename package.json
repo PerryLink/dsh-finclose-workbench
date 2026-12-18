@@ -1,6 +1,6 @@
 {
   "name": "dsh-finclose-workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finance close workbench for DeepSeek Harness: registers the finance-close skill, which orchestrates the existing finance suite for month-end tie-out, bank/GL reconciliation, AP three-way matching and invoice checks without adding tools or storage.",
   "type": "module",
   "main": "./index.js",
@@ -35,7 +35,7 @@
   ],
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
