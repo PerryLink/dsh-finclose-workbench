@@ -1,35 +1,30 @@
 name: Release
 
 on:
-  workflow_dispatch:
   push:
     tags: ['v*']
 
 permissions:
-  contents: read
-  id-token: write
+  contents: write
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      id-token: write
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Upgrade npm for trusted publishing
-        run: npm install -g npm@^11.5.1
       - name: Test
         run: npm test
-      - name: Publish to npm
+      - name: Pack
         run: |
-          name="$(node -p "require('./package.json').name")"
-          version="$(node -p "require('./package.json').version")"
-          if npm view "${name}@${version}" version >/dev/null 2>&1; then
-            echo "already published"
-          else
-            npm publish --provenance --access public
-          fi
+          mkdir -p dist
+          npm pack --pack-destination dist
+          (cd dist && sha256sum *.tgz > SHA256SUMS)
+      - uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: dist/*
