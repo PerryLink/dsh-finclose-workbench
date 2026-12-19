@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-19
+
+- Docs: replace the stale “npm 首版尚未发布” text with the npm install path for 0.1.2 and keep the GitHub Release tarball as the alternative.
+- Docs: add `README-en.md`; add a 3–5 minute quick start plus explicit unofficial-plugin, security, permission, data and no-telemetry statements; refresh the verification stamp to 2026-12-19 (DSH `0.3.0-rc.4`).
+- Tests: expand from 4 to 11 tests (frontmatter CRLF/quotes/error edges, temp-dir skill loading, provider/version metadata, command fallback, package metadata).
+- Packaging: add `README-en.md` to `files`; update the e2e fixture pins for `dsh-fin-sources`/`dsh-deliverables` to 0.1.2; version 0.1.2. No runtime, preset or skill-content change.
+
 ## 0.1.1 — 2026-12-18
 
 - Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in `engines.dsh` (append `>=0.3.0-0 <0.4.0-0`; existing clauses kept), add the README verification stamp (`dsh-v0.3.0-rc.4` / 2026-12-18) and record the 2026-12-18 verification run. No runtime or skill-content change.
