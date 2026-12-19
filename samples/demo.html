@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance close workbench — sample</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:880px;margin:40px auto;padding:0 20px;line-height:1.6;color:#18212f;background:#f7f9fc}h1{font-size:28px}code{background:#eef2f7;padding:2px 6px;border-radius:4px}.card{background:#fff;border:1px solid #d9e2ef;border-radius:12px;padding:20px;margin:18px 0}.tag{display:inline-block;background:#e7f6ee;color:#17633a;border-radius:999px;padding:2px 10px;font-size:13px}.warn{background:#fff4e5;color:#8a5200}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style>
+<h1>财务月结工作台（样例）</h1><p><span class="tag">合成样例 · 非客户数据</span> <span class="tag warn">未做真实用户验证</span></p>
+<div class="card"><h2>一次月结的只读链路</h2><ol><li>锁范围：主体、币种、期间、容差</li><li>导入银行/总账、发票、AP 三单、三表 JSON</li><li>运行 <code>fin_statement_check</code>、银行对账、AP 三单、发票去重</li><li>汇总例外/未达/未运行项</li><li>用 <code>fin-deliver</code> 输出 XLSX/Word/PDF 与证据</li></ol></div>
+<div class="grid"><div class="card"><h2>样例</h2><p><code>three-statement.json</code>（clean）<br><code>three-statement-imbalanced.json</code>（应报差异）</p></div><div class="card"><h2>红线</h2><p>不记账、不过账、不付款、不报税、不写回、不出审计/税务意见；所有例外人工确认。</p></div></div>
+<div class="card"><h2>验收</h2><p>在 Standard 预设填入 <code>/fin-close 2026-11</code>；丢失工具时明确写“未运行”；确认没有写操作和原始数据上传。</p></div>
+</html>

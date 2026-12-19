@@ -8,6 +8,7 @@ test('loads the finance-close skill', () => {
   const [skill] = skills
   assert.ok(skill.description.length > 20)
   assert.ok(skill.whenToUse.length > 10)
+  assert.match(skill.content, /未运行/u)
   assert.ok(skill.content.includes('不记账'))
   assert.ok(skill.content.includes('fin_statement_check'))
 })
@@ -35,4 +36,25 @@ test('registers the skill and honours enabled', () => {
   registered.length = 0
   apply(ctx, { enabled: false })
   assert.equal(registered.length, 0)
+})
+
+test('registers the /fin-close discovery command', () => {
+  const commands = []
+  const ctx = {
+    get: name => name === 'skills'
+      ? { register: () => () => {} }
+      : name === 'commands'
+        ? { register: command => { commands.push(command); return () => {} } }
+        : undefined,
+    effect: fn => fn(),
+  }
+  apply(ctx, {})
+  assert.deepEqual(commands.map(command => command.name), ['fin-close'])
+  const sent = []
+  const result = commands[0].handler({ agent: { steer: message => sent.push(message) }, rawInput: '2026 年 11 月' })
+  assert.equal(result.kind, 'success')
+  assert.match(result.text, /已交给/u)
+  assert.equal(sent.length, 1)
+  assert.match(sent[0].content[0].text, /finance-close/u)
+  assert.match(sent[0].content[0].text, /2026 年 11 月/u)
 })

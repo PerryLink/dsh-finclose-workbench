@@ -6,11 +6,29 @@
  * calls.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const PROVIDER = 'dsh-finclose-workbench'
 const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version
+const COMMANDS = [{
+  name: 'fin-close',
+  description: 'Show the finance-close entry and how to start a month-end close task',
+  hint: '[task]',
+  skill: 'finance-close',
+}]
+
+function startWorkbench(agent, prompt) {
+  if (typeof agent?.steer !== 'function') return false
+  agent.steer(Object.freeze({
+    id: randomUUID(),
+    role: 'user',
+    content: Object.freeze([Object.freeze({ type: 'text', text: prompt })]),
+    source: Object.freeze({ kind: 'user' }),
+  }))
+  return true
+}
 
 export const name = 'finclose-workbench'
 export const inject = ['skills']
@@ -94,6 +112,24 @@ export function apply(ctx, config) {
       ...(skill.whenToUse === undefined ? {} : { whenToUse: skill.whenToUse }),
       metadata: { provider: PROVIDER, version: VERSION },
     }), `${PROVIDER}: ${skill.name}`)
+  }
+  const commands = ctx.get('commands')
+  if (commands !== undefined) {
+    for (const command of COMMANDS) {
+      ctx.effect(() => commands.register({
+        name: command.name,
+        description: command.description,
+        input: { hint: command.hint },
+        handler: ({ agent, rawInput }) => {
+          const task = rawInput.trim()
+          const suffix = task === '' ? '本次月结任务。' : `本次月结任务：${task}`
+          const prompt = `请使用 ${command.skill} 技能处理${suffix}`
+          return startWorkbench(agent, prompt)
+            ? { kind: 'success', text: `已交给 ${command.skill} 技能。` }
+            : { kind: 'success', text: `请直接对助手说：${prompt}` }
+        },
+      }), `${PROVIDER}: /${command.name}`)
+    }
   }
 }
 

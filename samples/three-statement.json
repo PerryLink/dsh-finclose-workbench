@@ -1,0 +1,26 @@
+{
+  "entity": "示例制造有限公司（合成）",
+  "currency": "CNY",
+  "periods": [
+    {
+      "label": "2026-11",
+      "balanceSheet": {
+        "assets": { "cash": 100, "current": 300, "nonCurrent": 700, "total": 1000 },
+        "liabilities": { "current": 200, "nonCurrent": 300, "total": 500 },
+        "equity": { "shareCapital": 300, "retainedEarnings": 200, "other": 0, "total": 500 }
+      },
+      "incomeStatement": {
+        "revenue": 1000, "cost": 600, "operatingExpenses": 200, "operatingProfit": 200,
+        "nonOperatingNet": 0, "profitBeforeTax": 200, "incomeTax": 50, "netProfit": 150
+      },
+      "cashFlow": {
+        "operating": 150, "investing": -50, "financing": 0,
+        "netIncrease": 100, "beginningCash": 0, "endingCash": 100
+      }
+    }
+  ],
+  "equityRollforward": {
+    "beginningRetainedEarnings": 50, "netProfit": 150,
+    "dividends": 0, "otherAppropriations": 0, "endingRetainedEarnings": 200
+  }
+}
