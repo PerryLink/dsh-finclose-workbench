@@ -25,6 +25,7 @@ try {
   for (const id of ['dsh-finclose-workbench', 'dsh-einvoice', 'dsh-bankrec', 'dsh-ap-three-way', 'dsh-travel-recon', 'dsh-fin-statement', 'dsh-fin-sources', 'dsh-deliverables']) {
     if (!config.includes(`id: ${id}`)) throw new Error(`missing plugin row: ${id}`)
   }
+  if (!config.includes('id: preset-finclose')) throw new Error('missing preset-finclose row')
   const cli = existsSync(path.join(financeStatement, 'bin', 'dsh-fin-statement.mjs'))
     ? path.join(financeStatement, 'bin', 'dsh-fin-statement.mjs')
     : null
