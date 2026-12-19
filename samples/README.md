@@ -9,6 +9,8 @@
 
 ## 最小验收
 
+可在 Web 的 preset 列表选择 **Finance close**（本包提供的 workbench preset），它基于 Standard 并带财务月结角色约束；也可继续用 Standard + `/fin-close`。
+
 1. 安装前置包（见包 README）和工作台包。
 2. 在真实 DSH 中用 **Standard** 预设新开会话，输入 `/fin-close 2026-11`（或直接说“用 finance-close 技能处理 2026-11 月结”），上传或指定上述样例。
 3. 期望：先确认主体/期间/来源；调用 `fin_statement_check`；对不平衡样例返回 non-clean 的 `BS_LIABILITIES_TOTAL`/`BS_BALANCE` finding；缺工具时说“未运行”，不编造。
