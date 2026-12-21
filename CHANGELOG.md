@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 0.1.3 — 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## 0.1.2 — 2026-12-19
 
 - Docs: replace the stale “npm 首版尚未发布” text with the npm install path for 0.1.2 and keep the GitHub Release tarball as the alternative.

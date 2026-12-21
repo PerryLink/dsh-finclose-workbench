@@ -20,8 +20,8 @@ test('package metadata stays publishable and consistent', () => {
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml')
   assert.ok(existsSync(path.join(root, 'cordis.patch.yml')))
   assert.ok(existsSync(path.join(root, 'LICENSE')))
-  assert.match(pkg.engines?.node ?? '', /\^22\.19\.0/)
-  assert.match(pkg.engines?.dsh ?? '', />=0\.3\.0-0 <0\.4\.0-0/)
+  assert.equal(pkg.engines?.node, '>=24.9.0 <25')
+  assert.equal(pkg.engines?.dsh, '>=0.3.0-rc.4 <0.4.0-0')
   for (const file of [
     'index.js', 'skills', 'samples', 'scripts', 'cordis.patch.yml',
     'README.md', 'README-en.md', 'CHANGELOG.md', 'LICENSE',

@@ -9,10 +9,10 @@ Last verified: 2026-12-19 · DeepSeek Harness `0.3.0-rc.4` (`dsh --version`) · 
 
 ## Install (npm)
 
-Version 0.1.2 is available on npm:
+Version 0.1.3 is available on npm:
 
 ```sh
-dsh plugin --profile <name> add dsh-finclose-workbench@0.1.2
+dsh plugin --profile <name> add dsh-finclose-workbench@0.1.3
 ```
 
 Alternatively, download `dsh-finclose-workbench-0.1.2.tgz` from the [latest Release](https://github.com/PerryLink/dsh-finclose-workbench/releases/latest) and install it offline:

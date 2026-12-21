@@ -9,10 +9,10 @@ DeepSeek Harness 的**财务月结工作台**（skill-only 插件）。它只注
 
 ## 安装（npm）
 
-0.1.2 起可从 npm 安装：
+0.1.3 起可从 npm 安装：
 
 ```sh
-dsh plugin --profile <name> add dsh-finclose-workbench@0.1.2
+dsh plugin --profile <name> add dsh-finclose-workbench@0.1.3
 ```
 
 也可以下载 [最新 Release](https://github.com/PerryLink/dsh-finclose-workbench/releases/latest) 的 `dsh-finclose-workbench-0.1.2.tgz` 后离线安装：
