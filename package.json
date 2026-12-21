@@ -56,5 +56,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-finclose-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-finclose-workbench/issues"
   }
 }
