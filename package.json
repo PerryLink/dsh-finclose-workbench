@@ -1,7 +1,7 @@
 {
   "name": "dsh-finclose-workbench",
   "version": "0.1.3",
-  "description": "Finance close workbench for DeepSeek Harness: registers the finance-close skill, which orchestrates the existing finance suite for month-end tie-out, bank/GL reconciliation, AP three-way matching and invoice checks without adding tools or storage.",
+  "description": "Finance close workbench for DeepSeek Harness: registers the finance-close skill, /fin-close command, and Finance close preset to orchestrate month-end three-statement tie-out, bank/GL reconciliation, AP three-way matching, and invoice checks.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -16,6 +16,7 @@
     "cordis.patch.yml",
     "README.md",
     "README-en.md",
+    "docs/*.md",
     "CHANGELOG.md",
     "LICENSE"
   ],

@@ -1,79 +1,111 @@
 # dsh-finclose-workbench
 
-DeepSeek Harness 的**财务月结工作台**（skill-only 插件）。它只注册一个 `finance-close` skill、`/fin-close` 命令，以及一个基于宿主既有插件的 `Finance close` 预设，把已安装的财务工具串成“范围 → 导入 → 三表勾稽 / 银行对账 / AP 三单 / 发票检查 → 例外 → 底稿与证据”的只读流程；不新增工具、存储、网络或模型调用。
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-> **非官方声明**：社区插件，与 DeepSeek 官方无关，未经官方审核、认证或安全审计。
-> English: [README-en.md](README-en.md)
+[English](README-en.md)
 
-最近一次核验：2026-12-19 · DeepSeek Harness `0.3.0-rc.4`（`dsh --version`）· Node `v24.22.3`。
+面向 DeepSeek Harness（DSH）的财务月结工作台（skill-only + 既有插件预设），注册 `finance-close` 技能、`/fin-close` 命令与 `Finance close` 预设，将已安装的财务工具串联为标准化的只读月结核对流程。
 
-## 安装（npm）
+## 简介
 
-0.1.3 起可从 npm 安装：
+`dsh-finclose-workbench` 面向月度结账复核场景，将宿主中已安装的财务插件编排为「范围锁定 → 数据导入 → 三表勾稽 / 银行对账 / AP 三单 / 发票检查 → 例外与未达汇总 → 底稿与证据留痕」的端到端只读流程。本包自身不新增工具、独立存储、网络请求或模型调用，缺少前置工具时明确报告「未运行」，不会用模型心算替代确定性工具。
 
-```sh
-dsh plugin --profile <name> add dsh-finclose-workbench@0.1.3
-```
+## 快速上手
 
-也可以下载 [最新 Release](https://github.com/PerryLink/dsh-finclose-workbench/releases/latest) 的 `dsh-finclose-workbench-0.1.2.tgz` 后离线安装：
+1. 安装本工作台及前置财务插件：
 
-```sh
-dsh plugin --profile <name> add ./dsh-finclose-workbench-0.1.2.tgz
-```
-
-前置包（工具由它们提供）：
-
-```sh
+```bash
+dsh plugin --profile <name> add dsh-finclose-workbench
 dsh plugin --profile <name> add dsh-finops-suite
 dsh plugin --profile <name> add dsh-fin-statement
 dsh plugin --profile <name> add dsh-fin-sources
 dsh plugin --profile <name> add dsh-deliverables
 ```
 
-若某个前置包尚未发布到 npm，按其 README 的 GitHub Release/固定 commit 方式安装。没有安装对应工具时，skill 会明确报告“未运行”，不会用模型算术替代。
+2. 启动 `dsh web` 或 `dsh tui`，在预设中选择 **Finance close**（或继续在 **Standard** 预设下使用 `/fin-close`）。
 
-## 3–5 分钟快速开始
+3. 在会话中输入：
 
-1. 安装本包和上面的前置包。
-2. 启动 profile（例如 `dsh web`），在预设列表选择 **Finance close**（如果宿主显示该预设），或继续用 **Standard** + `/fin-close`。
-3. 输入 `/fin-close 2026-11`，或直接说“用 finance-close 技能处理 2026-11 月结”，然后提供 `samples/three-statement.json` 或 `samples/three-statement-imbalanced.json`。
-4. 期望行为：先确认主体、币种、期间、容差和输入清单；调用 `fin_statement_check`、`bankrec_match`、`ap_match`、`invoice_dedup` 等已有工具；不平衡样例应给出明确的 `BS_LIABILITIES_TOTAL`/`BS_BALANCE` finding；缺工具时写“未运行”。
-5. 只读边界：不记账、不过账、不付款、不报税、不写回 ERP/银行，不生成凭证草稿；例外由财务人员逐条确认。
-6. 如果安装了 `dsh-deliverables`，`fin-deliver` 可生成 XLSX/Word/PDF；原始输入保持可编辑、不被覆盖。
+```text
+/fin-close 2026-11
+```
 
-`Finance close` 预设只是在宿主已支持的 agent preset 机制里组合既有插件并追加角色约束（`cordis.patch.yml` 的 `preset-finclose`，`id: finclose`），本包不实现 UI，也不新增工具。更多合成样例与验收步骤见 [samples/README.md](samples/README.md)。
+可结合仓库自带的合成样例 `samples/three-statement.json` 与 `samples/three-statement-imbalanced.json` 验证正常勾稽与不平衡检出（如 `BS_LIABILITIES_TOTAL` / `BS_BALANCE`）。
 
-## 它做什么
+## 核心能力
 
-- 锁定主体、币种、期间、容差和输入清单。
-- 调用现有工具完成三表勾稽、银行/总账匹配、AP 三单、发票去重与归档。
-- 汇总例外、未达、未运行项和缺失材料。
-- 通过 `dsh-deliverables` 的 `fin-deliver` 生成 XLSX/Word/PDF；未安装时给出可复核的 Markdown 总结。
-- 保留证据路径/哈希，供人工复核。
+- **月结范围锁定**：在核对前明确主体、币种、会计期间、容差与输入文件清单。
+- **跨插件确定性编排**：依次调度 `fin_statement_check`、`bankrec_match`、`ap_match`、`invoice_dedup` 等前置工具完成三表勾稽、银行/总账对账、AP 三单匹配与发票查重。
+- **例外与缺口集中汇总**：统一归集异常项、未达项、未运行项与缺失材料，并保留证据路径与哈希以便人工复核。
+- **可选格式化底稿交付**：安装 `dsh-deliverables` 时通过 `fin-deliver` 导出 XLSX / Word / PDF；未安装时输出可复核的 Markdown 总结，不覆盖原始输入文件。
 
-## 安全、权限与数据
+## 工作原理
 
-- **skill-only + 既有插件预设**：运行时代码只加载本包 skill、注册命令；预设只组合宿主已有插件，不定义新工具或存储，也没有外部端点。
-- **权限**：只读输入；不记账、不过账、不自动付款、不报税、不写回 ERP/银行；实际工具权限由前置包和 DSH 权限模型决定。
-- **凭据**：不读取、保存或传递密码、OTP、UKey、验证码、API key。
-- **数据**：本包自身不向外发送数据；原始流水、发票和明细不进入模型、日志或截图，只传必要字段、脱敏摘要或工具参数。预设中复用的宿主 web/fs 等工具受 DSH 与 profile 权限控制。
-- **遥测**：无。没有统计、分析、崩溃上报或外部端点。
+插件向 DSH 注册 `finance-close` skill、`/fin-close` 命令，并在 `cordis.patch.yml` 中声明 `preset-finclose`（`id: finclose`，界面预设名 `Finance close`），通过宿主既有 agent preset 机制组合已安装的财务插件并注入只读角色约束。实际计算与核对完全由前置确定性插件执行。
 
-## 边界
+## 命令、工具与界面
 
-- 只读输入；不记账、不过账、不自动付款、不报税、不写回 ERP/银行。
-- 不生成凭证草稿，不出审计意见、鉴证或税务结论。
-- 不把原始单据/明细发给模型、日志或截图。
-- 所有例外由财务人员逐条确认；AI 不签字、不替用户做最终判断。
-- 不承诺月结完成、审计通过或税务合规。
+插件注册 1 个技能、1 个命令与 1 个预设，不新增工具或自定义 Web UI：
 
-## 兼容性与验证
+| 类型 | 名称 | 说明 |
+| --- | --- | --- |
+| Skill | `finance-close` | 编排月结范围、导入、多工具核对、例外汇总与底稿交付 |
+| Command | `/fin-close` | 启动财务月结核对流程（如 `/fin-close 2026-11`） |
+| Preset | `Finance close`（`id: finclose`） | 组合宿主既有财务插件与只读角色约束 |
 
-- `engines.node`：`^22.19.0 || >=24.0.0`；`engines.dsh`：覆盖 `0.2.x` 到 `<0.4.0-0`。本机使用 DeepSeek Harness `0.3.0-rc.4`、Node `v24.22.3` 核验；截至 2026-12-19 未发布 `0.3.0` 正式版，因此不声称已验证 `0.3.0` final。
-- 2026-12-19：`npm test` **11/11 通过**（skill 加载、frontmatter 边界、命令注册与回退、包元数据）。
-- 2026-12-19：在临时 `DSH_HOME` 中安装本包 tarball 并核对 `--dump-config` 插件行；五个 workbench 包均可安装。
-- 未在真实财务月结现场运行；`samples/` 是合成样例，不代表审计验证。仓库自带 `scripts/e2e.mjs` 可用于安装链与确定性工具冒烟（需要本机 `dsh` CLI、网络和 `dsh-fin-statement`）。
+前置依赖与样例说明见 [docs/configuration.md](docs/configuration.md)。
 
-## License
+## 配置
 
-Apache-2.0
+本插件不定义 Schemastery `Config` 配置项或独立存储目录。`cordis.patch.yml` 预设组合与前置包列表见 [docs/configuration.md](docs/configuration.md)。
+
+## 安全边界、权限与已知限制
+
+- **严格只读边界**：不记账、不过账、不自动付款、不报税、不写回 ERP 或银行系统，不生成会计凭证草稿；所有例外由财务人员逐条确认，AI 不签字也不作最终判断。
+- **非审计与合规背书**：不出具审计意见、鉴证或税务结论，不承诺月结完成、审计通过或税务合规。
+- **凭据与数据保护**：不接触密码、OTP、UKey、验证码或 API key；本包自身零外联、零遥测，原始单据与明细不进入模型、日志或截图。
+- **验证边界**：仓库测试覆盖 skill 加载、frontmatter 边界与命令注册；`samples/` 均为合成样例，未在真实企业月结现场验证。
+
+## 兼容性
+
+<!-- automd:compat -->
+Node >=24.9.0 <25 | DSH >=0.3.0-rc.4 <0.4.0-0 | License: Apache-2.0
+<!-- /automd:compat -->
+
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**726**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-finclose-workbench)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
+纯 ESM 实现，零运行时第三方依赖。
+
+## 扩展与进阶
+
+- **端到端安装链冒烟**：在本机具备 `dsh` CLI 与 `dsh-fin-statement` 时，可运行 `npm run e2e`（`node scripts/e2e.mjs`）验证完整安装链与确定性工具调用。
+- **按需裁剪前置包**：若某期仅做三表勾稽，可仅安装 `dsh-fin-statement`，其余环节会自动标注「未运行」。
+
+## FAQ
+
+**缺少某个前置财务插件时，工作台会用大模型代替算账吗？**
+不会。`finance-close` 技能会明确将该步骤标注为「未运行」，绝不用模型算术替代确定性工具。
+
+**`Finance close` 预设会修改我的原始 Excel 或发票文件吗？**
+不会。所有核对均为只读输入，原始文件保持可编辑且不被覆盖；如需生成交付底稿，会另行输出新文件。
+
+**可以在 Standard 预设下直接使用吗？**
+可以。即使不切换到 `Finance close` 预设，也能在 Standard 预设中通过 `/fin-close` 或直接调用 `finance-close` 技能启动流程。
+
+## 生态与互操作
+
+`dsh-finclose-workbench` 是 PerryLink DSH 财务矩阵的月结编排层，与 `dsh-finops-suite`、`dsh-fin-statement`、`dsh-fin-sources`、`dsh-deliverables` 配套使用。完整插件清单见 [docs/family.md](docs/family.md)。
+
+## 开发与许可证
+
+```bash
+npm test
+# 或
+node --test test/*.test.mjs
+```
+
+基于 [Apache-2.0](LICENSE) 许可证发布。本插件为社区作品，与 DeepSeek 官方无关。
+
+<!-- automd:footer -->
