@@ -30,6 +30,8 @@ dsh plugin --profile <name> add dsh-deliverables
 /fin-close 2026-11
 ```
 
+> **Before you start**: Both this workbench and optional `dsh-deliverables` are **skill-only plugins (CLI-installed; showing `not-bundle` in Desktop GUI is expected)** and register zero tools of their own. Any step missing its prerequisite finance plugin is explicitly reported as "not run".
+
 Test with bundled synthetic fixtures `samples/three-statement.json` and `samples/three-statement-imbalanced.json` (which triggers `BS_LIABILITIES_TOTAL` / `BS_BALANCE` findings).
 
 ## Core Capabilities

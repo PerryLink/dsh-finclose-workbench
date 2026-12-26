@@ -30,6 +30,8 @@ dsh plugin --profile <name> add dsh-deliverables
 /fin-close 2026-11
 ```
 
+> **使用前注意**：本工作台及可选交付包 `dsh-deliverables` 均为**纯技能插件（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**，自身不注册工具；未安装对应前置财务插件的步骤会自动标注“未运行”，不会用模型心算替代核对。
+
 可结合仓库自带的合成样例 `samples/three-statement.json` 与 `samples/three-statement-imbalanced.json` 验证正常勾稽与不平衡检出（如 `BS_LIABILITIES_TOTAL` / `BS_BALANCE`）。
 
 ## 核心能力
