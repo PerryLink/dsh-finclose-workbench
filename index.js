@@ -113,10 +113,10 @@ export function apply(ctx, config) {
       metadata: { provider: PROVIDER, version: VERSION },
     }), `${PROVIDER}: ${skill.name}`)
   }
-  const commands = ctx.get('commands')
-  if (commands !== undefined) {
+  const mountCommands = (cmdCtx, commands) => {
+    if (commands === undefined) return
     for (const command of COMMANDS) {
-      ctx.effect(() => commands.register({
+      cmdCtx.effect(() => commands.register({
         name: command.name,
         description: command.description,
         input: { hint: command.hint },
@@ -130,6 +130,11 @@ export function apply(ctx, config) {
         },
       }), `${PROVIDER}: /${command.name}`)
     }
+  }
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['commands'], (cmdCtx) => mountCommands(cmdCtx, cmdCtx.get?.('commands') ?? cmdCtx.commands))
+  } else {
+    mountCommands(ctx, ctx.get('commands'))
   }
 }
 

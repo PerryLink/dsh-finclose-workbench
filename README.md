@@ -6,6 +6,11 @@
 
 面向 DeepSeek Harness（DSH）的财务月结工作台（skill-only + 既有插件预设），注册 `finance-close` 技能、`/fin-close` 命令与 `Finance close` 预设，将已安装的财务工具串联为标准化的只读月结核对流程。
 
+
+### 装完后第一句试试
+
+> 使用 dsh-finclose-workbench 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-finclose-workbench` 面向月度结账复核场景，将宿主中已安装的财务插件编排为「范围锁定 → 数据导入 → 三表勾稽 / 银行对账 / AP 三单 / 发票检查 → 例外与未达汇总 → 底稿与证据留痕」的端到端只读流程。本包自身不新增工具、独立存储、网络请求或模型调用，缺少前置工具时明确报告「未运行」，不会用模型心算替代确定性工具。
@@ -33,6 +38,11 @@ dsh plugin --profile <name> add dsh-deliverables
 > **使用前注意**：本工作台及可选交付包 `dsh-deliverables` 均为**纯技能插件（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**，自身不注册工具；未安装对应前置财务插件的步骤会自动标注“未运行”，不会用模型心算替代核对。
 
 可结合仓库自带的合成样例 `samples/three-statement.json` 与 `samples/three-statement-imbalanced.json` 验证正常勾稽与不平衡检出（如 `BS_LIABILITIES_TOTAL` / `BS_BALANCE`）。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -71,7 +81,7 @@ dsh plugin --profile <name> add dsh-deliverables
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-alpha.1 <0.5.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
