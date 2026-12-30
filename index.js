@@ -100,6 +100,7 @@ export function loadSkills(directory) {
 }
 
 export function apply(ctx, config) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   if (config?.enabled === false) return
   const registry = ctx.get('skills')
   if (registry === undefined) return
@@ -132,7 +133,10 @@ export function apply(ctx, config) {
     }
   }
   if (typeof ctx.inject === 'function') {
-    ctx.inject(['commands'], (cmdCtx) => mountCommands(cmdCtx, cmdCtx.get?.('commands') ?? cmdCtx.commands))
+    ctx.inject(['commands'], (cmdCtx) => {
+      if (cmdCtx?.fiber?.isDisposed || cmdCtx?.fiber?.signal?.aborted) return
+      mountCommands(cmdCtx, cmdCtx.get?.('commands') ?? cmdCtx.commands)
+    })
   } else {
     mountCommands(ctx, ctx.get('commands'))
   }
