@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Finance Close Workbench",
+    "description": "Registers the finance-close skill, /fin-close command, and Finance close preset to orchestrate read-only month-end tie-out, bank reconciliation, AP three-way matching, and invoice checks.",
+    "detail": "Read-only month-end orchestration plugin (skill + agent preset, zero-config, zero runtime dependencies) for DSH 0.4.x. Chains installed deterministic finance plugins through scope locking, intake, reconciliation, exception consolidation, and workpaper delivery; marks missing prerequisites as not run without LLM mental-math fallbacks, and strictly prohibits posting, payments, or tax filings."
+  }
+}
