@@ -4,7 +4,7 @@
 
 **DSH 0.4.x용 읽기 전용 월마감 결산 오케스트레이션 워크벤치 및 프리셋 플러그인**
 
-DSH 0.4.x · v0.1.6 · Skill + Preset · 설정 불필요
+DSH 0.4.x · v0.1.7 · Skill + Preset · 설정 불필요
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · **한국어** · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
